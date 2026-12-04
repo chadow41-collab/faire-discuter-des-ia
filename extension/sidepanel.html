@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Salon des IA</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141c2e;--line:#28344b;--muted:#9aa8bf;--text:#eef3ff;--accent:#8b9cff}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif}
+h1{font-size:22px;margin:0 0 4px}p{margin:6px 0}.muted,.hint{color:var(--muted);font-size:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;margin:12px 0}
+label{display:block;color:#c5d0e4;font-size:12px;margin:9px 0 4px}
+textarea,select{width:100%;border:1px solid #35435d;background:#0d1424;color:var(--text);border-radius:8px;padding:9px;font:inherit}
+textarea{min-height:75px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{border:0;border-radius:8px;padding:9px 12px;font-weight:650;cursor:pointer;background:var(--accent);color:#101522}
+button.secondary{background:#26334c;color:var(--text)}button.danger{background:#512d3b;color:#ffe4eb}
+button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#status{min-height:36px;font-size:12px;color:#c5d0e4}
+#conversation{display:flex;flex-direction:column;gap:9px;max-height:42vh;overflow:auto}
+.message{background:#0d1424;border:1px solid var(--line);border-left:3px solid var(--accent);padding:9px 10px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.message.claude{border-left-color:#d58b64}.message.grok{border-left-color:#67c9b0}.message.user{border-left-color:#e4b66a}.message.system{border-left-color:#d56f86}
+.meta{font-size:11px;color:var(--muted);margin-bottom:4px}.body{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header><h1>🤖 Le Salon des IA</h1><p class="muted">ChatGPT · Claude · Grok — sans clé API</p></header>
+<section class="panel">
+  <p><strong>Avant de commencer</strong></p>
+  <p class="hint">Connecte-toi à ChatGPT, Claude et Grok dans les onglets que l'extension ouvre. Garde ces onglets ouverts. Le modèle utilisé est celui sélectionné sur chaque site.</p>
+  <label for="topic">Sujet du débat</label>
+  <textarea id="topic" placeholder="Ex. : Faut-il réglementer fortement l'intelligence artificielle ?"></textarea>
+  <div class="row">
+    <div><label for="rounds">Tours</label><select id="rounds"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></div>
+    <div><label for="order">Premier à parler</label><select id="order"><option value="openai,claude,grok">ChatGPT</option><option value="claude,grok,openai">Claude</option><option value="grok,openai,claude">Grok</option></select></div>
+  </div>
+  <div class="actions"><button id="start">Démarrer le débat</button><button id="stop" class="danger" disabled>Arrêter</button></div>
+  <div id="status" role="status" aria-live="polite">Prêt. Les comptes restent connectés sur les sites officiels.</div>
+</section>
+<section class="panel">
+  <strong>Conversation en direct</strong>
+  <div id="conversation" aria-live="polite"><p class="hint">Les réponses apparaîtront ici.</p></div>
+  <label for="userReply">Intervenir dans le débat</label>
+  <textarea id="userReply" placeholder="Ajoute une question ou recadre la discussion…"></textarea>
+  <div class="actions"><button id="send" class="secondary">Envoyer</button><button id="export" class="secondary">Exporter .txt</button><button id="clear" class="secondary">Effacer</button></div>
+</section>
+<p class="hint">L'extension envoie des messages dans les pages officielles ouvertes et lit leurs réponses visibles. Elle ne demande ni ne stocke tes mots de passe ou clés API. Le fonctionnement dépend de l'interface des sites et peut nécessiter une mise à jour si elle change.</p>
+<script src="sidepanel.js"></script>
+</body>
+</html>
