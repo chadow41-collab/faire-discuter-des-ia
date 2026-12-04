@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Le Salon des IA",
+  "version": "1.0.0",
+  "description": "Fait discuter ChatGPT, Claude et Grok dans leurs onglets déjà connectés.",
+  "permissions": ["tabs", "scripting", "sidePanel"],
+  "host_permissions": ["https://chatgpt.com/*", "https://chat.openai.com/*", "https://claude.ai/*", "https://grok.com/*"],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_title": "Ouvrir Le Salon des IA"},
+  "side_panel": {"default_path": "sidepanel.html"},
+  "content_scripts": [{
+    "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*", "https://claude.ai/*", "https://grok.com/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }]
+}
