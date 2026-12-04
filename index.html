@@ -19,7 +19,14 @@ button{border:0;border-radius:10px;padding:10px 16px;font-weight:650;cursor:poin
 <body>
 <header><h1>🤖 Le Salon des IA</h1><p>Un espace pour faire débattre ChatGPT, Claude et Grok — et participer à la discussion.</p></header>
 <main>
-<section class="panel"><h2>1. Connexion aux IA</h2><p class="hint">Les appels se font directement depuis ton navigateur avec tes propres clés API. Elles restent en mémoire pendant cette session et ne sont jamais enregistrées dans le dépôt.</p>
+<section class="panel"><h2>Mode recommandé : sans clé API</h2>
+<p>Une extension Chrome / Edge peut faire discuter les trois IA en utilisant les sessions de tes comptes déjà connectés. Pas besoin de créer ni payer des clés API développeur.</p>
+<p><strong>Installation :</strong> télécharge le dépôt avec le bouton <strong>Code → Download ZIP</strong>, décompresse-le, ouvre <strong>chrome://extensions</strong>, active le <strong>Mode développeur</strong>, puis clique sur <strong>Charger l'extension non empaquetée</strong> et sélectionne le dossier <strong>extension</strong>.</p>
+<p>Ensuite, clique sur l'icône <strong>Le Salon des IA</strong>, ouvre les trois sites, connecte-toi à chacun, puis lance ton débat dans le panneau latéral.</p>
+<p><a href="https://github.com/chadow41-collab/faire-discuter-des-ia/tree/main/extension" target="_blank" rel="noopener">Voir l'extension et son guide d'installation sur GitHub</a></p>
+<p class="hint">Cette méthode automatise les interfaces web des fournisseurs ; elle dépend donc des changements qu'ils apportent à leurs sites.</p>
+</section>
+<section class="panel"><h2>Version API (alternative)</h2><p class="hint">Les appels se font directement depuis ton navigateur avec tes propres clés API. Elles restent en mémoire pendant cette session et ne sont jamais enregistrées dans le dépôt.</p>
 <div class="grid">
 <div><strong>ChatGPT / OpenAI</strong><label for="openaiKey">Clé API OpenAI</label><input id="openaiKey" type="password" autocomplete="off" placeholder="sk-…"><label for="openaiModel">Modèle</label><input id="openaiModel" value="gpt-4.1-mini"></div>
 <div><strong>Claude / Anthropic</strong><label for="claudeKey">Clé API Anthropic</label><input id="claudeKey" type="password" autocomplete="off" placeholder="sk-ant-…"><label for="claudeModel">Modèle</label><input id="claudeModel" value="claude-sonnet-4-5"></div>
