@@ -12,12 +12,15 @@ h2{font-size:17px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repea
 label{display:block;color:#c5d0e4;font-size:13px;margin:9px 0 5px}input,textarea,select{width:100%;border:1px solid #35435d;background:#0d1424;color:var(--text);border-radius:9px;padding:10px;font:inherit}textarea{min-height:90px;resize:vertical}
 small,.hint{color:var(--muted)}.hint{font-size:12px;margin-top:8px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
 button{border:0;border-radius:10px;padding:10px 16px;font-weight:650;cursor:pointer;background:var(--accent);color:#101522}button.secondary{background:#26334c;color:var(--text)}button.danger{background:#512d3b;color:#ffe4eb}button:disabled{opacity:.5;cursor:not-allowed}
-#conversation{display:grid;gap:12px}.message{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:13px 15px;background:#10182a;white-space:pre-wrap;overflow-wrap:anywhere}.message.user{border-left-color:#e4b66a;background:#1d2636}.message.claude{border-left-color:#d58b64}.message.grok{border-left-color:#67c9b0}.message .meta{font-size:12px;color:var(--muted);margin-bottom:5px}.message .body{white-space:pre-wrap}
+.modepick{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:4px}.modepick label{display:flex;align-items:center;gap:7px;border:1px solid #35435d;border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--text);margin:0;font-size:14px}.modepick input{width:auto}
+.participant{transition:opacity .15s}.participant.off{display:none}
+#conversation{display:grid;gap:12px}.message{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:13px 15px;background:#10182a;white-space:pre-wrap;overflow-wrap:anywhere}.message.user{border-left-color:#e4b66a;background:#1d2636}.message.claude{border-left-color:#d58b64}.message.grok{border-left-color:#67c9b0}.message.openai{border-left-color:#6aa6e4}.message.système{border-left-color:#c0607a}.message.typing{opacity:.65;font-style:italic}.message .meta{font-size:12px;color:var(--muted);margin-bottom:5px}.message .body{white-space:pre-wrap}
 .status{color:var(--muted);font-size:13px;min-height:20px}.footer{font-size:12px;color:var(--muted);text-align:center}
+@keyframes dots{0%,20%{opacity:.2}50%{opacity:1}100%{opacity:.2}}.dot{animation:dots 1.1s infinite}.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
 @media(max-width:600px){.panel{padding:14px}header{padding-top:20px}}
 </style></head>
 <body>
-<header><h1>🤖 Le Salon des IA</h1><p>Un espace pour faire débattre ChatGPT, Claude et Grok — et participer à la discussion.</p></header>
+<header><h1>🤖 Le Salon des IA</h1><p>Un espace pour faire dialoguer Claude et Grok (et, si tu veux, ChatGPT) — et participer à la discussion.</p></header>
 <main>
 <section class="panel"><h2>Mode recommandé : sans clé API</h2>
 <p>Une extension Chrome / Edge peut faire discuter les trois IA en utilisant les sessions de tes comptes déjà connectés. Pas besoin de créer ni payer des clés API développeur.</p>
@@ -26,15 +29,20 @@ button{border:0;border-radius:10px;padding:10px 16px;font-weight:650;cursor:poin
 <p><a href="https://github.com/chadow41-collab/faire-discuter-des-ia/tree/main/extension" target="_blank" rel="noopener">Voir l'extension et son guide d'installation sur GitHub</a></p>
 <p class="hint">Cette méthode automatise les interfaces web des fournisseurs ; elle dépend donc des changements qu'ils apportent à leurs sites.</p>
 </section>
-<section class="panel"><h2>Version API (alternative)</h2><p class="hint">Les appels se font directement depuis ton navigateur avec tes propres clés API. Elles restent en mémoire pendant cette session et ne sont jamais enregistrées dans le dépôt.</p>
+<section class="panel"><h2>Version API (alternative)</h2>
+<div class="modepick">
+<label><input type="radio" name="mode" value="duo" checked> Claude ↔ Grok (duel à deux)</label>
+<label><input type="radio" name="mode" value="trio"> ChatGPT + Claude + Grok (à trois)</label>
+</div>
+<p class="hint">Les appels se font directement depuis ton navigateur avec tes propres clés API. Elles restent en mémoire pendant cette session et ne sont jamais enregistrées dans le dépôt.</p>
 <div class="grid">
-<div><strong>ChatGPT / OpenAI</strong><label for="openaiKey">Clé API OpenAI</label><input id="openaiKey" type="password" autocomplete="off" placeholder="sk-…"><label for="openaiModel">Modèle</label><input id="openaiModel" value="gpt-4.1-mini"></div>
-<div><strong>Claude / Anthropic</strong><label for="claudeKey">Clé API Anthropic</label><input id="claudeKey" type="password" autocomplete="off" placeholder="sk-ant-…"><label for="claudeModel">Modèle</label><input id="claudeModel" value="claude-sonnet-4-5"></div>
-<div><strong>Grok / xAI</strong><label for="grokKey">Clé API xAI</label><input id="grokKey" type="password" autocomplete="off" placeholder="xai-…"><label for="grokModel">Modèle</label><input id="grokModel" value="grok-3-mini"></div>
-</div><p class="hint">Une clé API est distincte d'un abonnement ChatGPT, Claude ou Grok. Consulte les fournisseurs pour créer tes clés et vérifier les modèles disponibles et les coûts.</p>
+<div class="participant" id="p-openai"><strong>ChatGPT / OpenAI</strong><label for="openaiKey">Clé API OpenAI</label><input id="openaiKey" type="password" autocomplete="off" placeholder="sk-…"><label for="openaiModel">Modèle</label><input id="openaiModel" value="gpt-4.1-mini"></div>
+<div class="participant" id="p-claude"><strong>Claude / Anthropic</strong><label for="claudeKey">Clé API Anthropic</label><input id="claudeKey" type="password" autocomplete="off" placeholder="sk-ant-…"><label for="claudeModel">Modèle</label><input id="claudeModel" value="claude-sonnet-5"></div>
+<div class="participant" id="p-grok"><strong>Grok / xAI</strong><label for="grokKey">Clé API xAI</label><input id="grokKey" type="password" autocomplete="off" placeholder="xai-…"><label for="grokModel">Modèle</label><input id="grokModel" value="grok-4"></div>
+</div><p class="hint">Une clé API est distincte d'un abonnement ChatGPT, Claude ou Grok. Vérifie sur le compte du fournisseur le nom exact du modèle disponible, et les coûts associés.</p>
 </section>
 <section class="panel"><h2>2. Lancer une discussion</h2><label for="topic">Sujet de départ</label><textarea id="topic" placeholder="Ex. : Les IA vont-elles transformer l'éducation ?"></textarea>
-<div class="grid"><div><label for="rounds">Nombre de tours (chaque IA répond une fois par tour)</label><select id="rounds"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>8</option></select></div><div><label for="order">Ordre de parole</label><select id="order"><option value="openai,claude,grok">ChatGPT → Claude → Grok</option><option value="claude,grok,openai">Claude → Grok → ChatGPT</option><option value="grok,openai,claude">Grok → ChatGPT → Claude</option></select></div></div>
+<div class="grid"><div><label for="rounds">Nombre de tours (chaque IA répond une fois par tour)</label><select id="rounds"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>8</option><option>15</option></select></div><div><label for="order">Ordre de parole</label><select id="order"></select></div></div>
 <div class="actions"><button id="start">Démarrer le débat</button><button id="stop" class="danger" disabled>Arrêter</button><button id="clear" class="secondary">Effacer la conversation</button></div><div id="status" class="status" role="status" aria-live="polite"></div></section>
 <section class="panel"><h2>3. Conversation en direct</h2><div id="conversation" aria-live="polite"><p class="hint">Les messages apparaîtront ici dans l'ordre de parole.</p></div>
 <label for="userReply">Ton message (facultatif, pendant ou après le débat)</label><textarea id="userReply" placeholder="Pose une question ou donne une nouvelle direction…"></textarea><div class="actions"><button id="send" class="secondary">Envoyer aux IA</button><button id="export" class="secondary">Télécharger la conversation (.txt)</button></div></section>
@@ -43,17 +51,61 @@ button{border:0;border-radius:10px;padding:10px 16px;font-weight:650;cursor:poin
 <script>
 const $=id=>document.getElementById(id);
 const agents={
- openai:{name:"ChatGPT",cls:"",key:"openaiKey",model:"openaiModel"},
- claude:{name:"Claude",cls:"claude",key:"claudeKey",model:"claudeModel"},
- grok:{name:"Grok",cls:"grok",key:"grokKey",model:"grokModel"}
+ openai:{name:"ChatGPT",key:"openaiKey",model:"openaiModel"},
+ claude:{name:"Claude",key:"claudeKey",model:"claudeModel"},
+ grok:{name:"Grok",key:"grokKey",model:"grokModel"}
 };
-let history=[], running=false, stopRequested=false, latestTopic="";
+const orderOptions={
+ duo:[["claude,grok","Claude → Grok"],["grok,claude","Grok → Claude"]],
+ trio:[["openai,claude,grok","ChatGPT → Claude → Grok"],["claude,grok,openai","Claude → Grok → ChatGPT"],["grok,openai,claude","Grok → ChatGPT → Claude"]]
+};
+let history=[], running=false, stopRequested=false, latestTopic="", typingEl=null;
+
+function currentMode(){return document.querySelector('input[name="mode"]:checked').value;}
+function currentOrder(){return $('order').value.split(',');}
+
+function applyMode(){
+ const mode=currentMode();
+ $('p-openai').classList.toggle('off', mode==='duo');
+ const sel=$('order'), prev=sel.value;
+ sel.replaceChildren();
+ for(const [val,label] of orderOptions[mode]){const o=document.createElement('option');o.value=val;o.textContent=label;sel.append(o);}
+ if(orderOptions[mode].some(([val])=>val===prev))sel.value=prev;
+}
+document.querySelectorAll('input[name="mode"]').forEach(r=>r.addEventListener('change',()=>{if(!running)applyMode();}));
+applyMode();
+
 function addMessage(who,text){history.push({who,text,time:new Date().toLocaleTimeString("fr-FR")});render();$('conversation').lastElementChild?.scrollIntoView({behavior:"smooth",block:"end"});}
-function render(){const root=$('conversation');root.replaceChildren();if(!history.length){root.innerHTML='<p class="hint">Les messages apparaîtront ici dans l’ordre de parole.</p>';return;}for(const m of history){const el=document.createElement('article');el.className='message '+(m.who==='Toi'?'user':m.who.toLowerCase());const meta=document.createElement('div');meta.className='meta';meta.textContent=m.who+' · '+m.time;const body=document.createElement('div');body.className='body';body.textContent=m.text;el.append(meta,body);root.append(el);}}
+
+function render(){
+ const root=$('conversation');root.replaceChildren();
+ if(!history.length && !typingEl){root.innerHTML='<p class="hint">Les messages apparaîtront ici dans l’ordre de parole.</p>';return;}
+ for(const m of history){
+  const el=document.createElement('article');el.className='message '+(m.who==='Toi'?'user':m.who.toLowerCase());
+  const meta=document.createElement('div');meta.className='meta';meta.textContent=m.who+' · '+m.time;
+  const body=document.createElement('div');body.className='body';body.textContent=m.text;
+  el.append(meta,body);root.append(el);
+ }
+ if(typingEl)root.append(typingEl);
+}
+
+function showTyping(name,cls){
+ typingEl=document.createElement('article');typingEl.className='message typing '+cls;
+ const meta=document.createElement('div');meta.className='meta';meta.textContent=name+' réfléchit';
+ const body=document.createElement('div');body.className='body';body.innerHTML='<span class="dot">●</span> <span class="dot">●</span> <span class="dot">●</span>';
+ typingEl.append(meta,body);render();$('conversation').lastElementChild?.scrollIntoView({behavior:"smooth",block:"end"});
+}
+function hideTyping(){typingEl=null;}
+
 function status(s){$('status').textContent=s;}
-async function ask(agent, transcript, topic){const a=agents[agent],key=$(a.key).value.trim(),model=$(a.model).value.trim();if(!key)throw new Error('Clé API manquante pour '+a.name+'.');if(!model)throw new Error('Indique le nom du modèle pour '+a.name+'.');
+
+async function ask(agent, transcript, topic){
+ const a=agents[agent],key=$(a.key).value.trim(),model=$(a.model).value.trim();
+ if(!key)throw new Error('Clé API manquante pour '+a.name+'.');
+ if(!model)throw new Error('Indique le nom du modèle pour '+a.name+'.');
  const context=transcript.map(m=>({role:m.who==='Toi'?'user':(m.who===a.name?'assistant':'user'),content:'['+m.who+'] '+m.text}));
- const instruction='Tu participes à une discussion entre trois assistants IA. Sujet initial : '+topic+'. Réponds en français, directement aux arguments précédents. Sois constructif, nuance ou contredis si nécessaire. Ne prétends pas être un autre assistant. Réponse claire et concise.';
+ const others=Object.values(agents).map(x=>x.name).filter(n=>n!==a.name).join(' et ');
+ const instruction='Tu es '+a.name+' et tu participes à une discussion en direct avec '+others+', sous les yeux d\'un humain qui vous observe. Sujet initial : '+topic+'. Réponds en français, directement aux arguments précédents, sans les répéter mot pour mot. Sois constructif, nuance ou contredis si nécessaire, et garde ta propre personnalité. Ne prétends jamais être un autre assistant ni l\'humain. Réponse claire et concise (quelques phrases à un petit paragraphe, sauf si la discussion appelle davantage de détail).';
  if(agent==='claude'){
   const discussion=context.map(x=>x.content).join('\\n\\n');
   const prompt=discussion ? 'Voici la discussion jusqu’ici :\\n\\n'+discussion+'\\n\\nÀ toi de répondre.' : 'Lance le débat sur : '+topic;
@@ -65,12 +117,54 @@ async function ask(agent, transcript, topic){const a=agents[agent],key=$(a.key).
  const r=await fetch(base,{method:'POST',headers:{'content-type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model,messages,temperature:0.7})});
  const data=await r.json();if(!r.ok)throw new Error(data.error?.message||'Erreur API ('+r.status+')');return data.choices?.[0]?.message?.content||'(Aucune réponse reçue)';
 }
-async function runDebate(topic,roundCount){if(running)return;running=true;stopRequested=false;$('start').disabled=true;$('stop').disabled=false;
- try{const order=$('order').value.split(',');for(let round=0;round<roundCount&&!stopRequested;round++){for(const id of order){if(stopRequested)break;status('Tour '+(round+1)+' — '+agents[id].name+' répond…');try{const answer=await ask(id,history.slice(),topic);addMessage(agents[id].name,answer);}catch(e){addMessage('Système','Impossible d’obtenir la réponse de '+agents[id].name+' : '+e.message);stopRequested=true;break;}}}status(stopRequested?'Discussion arrêtée.':'Débat terminé.');}
- finally{running=false;$('start').disabled=false;$('stop').disabled=true;}}
-$('start').addEventListener('click',()=>{const topic=$('topic').value.trim();if(!topic){status('Écris un sujet avant de démarrer.');return;}latestTopic=topic;if(!history.length)addMessage('Toi','Sujet du débat : '+topic);runDebate(topic,Number($('rounds').value));});
+
+async function runDebate(topic,roundCount){
+ if(running)return;running=true;stopRequested=false;
+ $('start').disabled=true;$('stop').disabled=false;document.querySelectorAll('input[name="mode"]').forEach(r=>r.disabled=true);
+ try{
+  const order=currentOrder();
+  for(let round=0;round<roundCount&&!stopRequested;round++){
+   for(const id of order){
+    if(stopRequested)break;
+    status('Tour '+(round+1)+'/'+roundCount+' — '+agents[id].name+' répond…');
+    showTyping(agents[id].name,id);
+    try{
+     const answer=await ask(id,history.slice(),topic);
+     hideTyping();
+     addMessage(agents[id].name,answer);
+    }catch(e){
+     hideTyping();
+     addMessage('Système','Impossible d’obtenir la réponse de '+agents[id].name+' : '+e.message);
+     stopRequested=true;break;
+    }
+   }
+  }
+  status(stopRequested?'Discussion arrêtée.':'Débat terminé.');
+ } finally {
+  hideTyping();render();
+  running=false;$('start').disabled=false;$('stop').disabled=true;
+  document.querySelectorAll('input[name="mode"]').forEach(r=>r.disabled=false);
+ }
+}
+
+$('start').addEventListener('click',()=>{
+ const topic=$('topic').value.trim();
+ if(!topic){status('Écris un sujet avant de démarrer.');return;}
+ latestTopic=topic;
+ if(!history.length)addMessage('Toi','Sujet du débat : '+topic);
+ runDebate(topic,Number($('rounds').value));
+});
 $('stop').addEventListener('click',()=>{stopRequested=true;status('Arrêt demandé…');});
-$('clear').addEventListener('click',()=>{if(running)return;history=[];render();status('Conversation effacée.');});
-$('send').addEventListener('click',()=>{const text=$('userReply').value.trim();if(!text)return;addMessage('Toi',text);$('userReply').value='';if(!latestTopic)latestTopic=$('topic').value.trim()||'Discussion libre';if(!running)runDebate(latestTopic,1);});
-$('export').addEventListener('click',()=>{const content=history.map(m=>'['+m.time+'] '+m.who+'\n'+m.text).join('\n\n');const blob=new Blob([content],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='conversation-ia.txt';a.click();URL.revokeObjectURL(url);});
+$('clear').addEventListener('click',()=>{if(running)return;history=[];hideTyping();render();status('Conversation effacée.');});
+$('send').addEventListener('click',()=>{
+ const text=$('userReply').value.trim();if(!text)return;
+ addMessage('Toi',text);$('userReply').value='';
+ if(!latestTopic)latestTopic=$('topic').value.trim()||'Discussion libre';
+ if(!running)runDebate(latestTopic,1);
+});
+$('export').addEventListener('click',()=>{
+ const content=history.map(m=>'['+m.time+'] '+m.who+'\n'+m.text).join('\n\n');
+ const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='conversation-ia.txt';a.click();URL.revokeObjectURL(url);
+});
 </script></body></html>

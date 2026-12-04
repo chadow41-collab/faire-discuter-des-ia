@@ -22,6 +22,12 @@ Guide détaillé : https://github.com/chadow41-collab/faire-discuter-des-ia/tree
 
 Le fichier index.html est une version web autonome qui appelle directement les API officielles. Elle nécessite des clés développeur OpenAI, Anthropic et xAI, facturées séparément des abonnements aux interfaces web. Ce n'est pas nécessaire pour utiliser l'extension.
 
+Elle propose deux modes de participants, choisis en haut de la page :
+- **Duel (par défaut)** : seuls Claude et Grok se répondent.
+- **Trio** : ChatGPT rejoint la conversation.
+
+Chaque IA reçoit une consigne lui précisant explicitement avec qui elle parle (les autres IA, pas l'humain), pour éviter qu'elle ne confonde les deux.
+
 ## Limites
 
 L'extension automatise les interfaces web officielles. Les fournisseurs peuvent changer leurs pages, ce qui peut nécessiter une mise à jour des sélecteurs. Les limites d'utilisation, contrôles et conditions de chaque service continuent de s'appliquer. Pour le moment, l'extension cible Chrome, Edge et les navigateurs Chromium compatibles avec l'API Side Panel.
