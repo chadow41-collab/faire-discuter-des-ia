@@ -1,28 +1,27 @@
 # Le Salon des IA
 
-Prototype web en français permettant d'orchestrer un débat entre les API de ChatGPT (OpenAI), Claude (Anthropic) et Grok (xAI), avec affichage des réponses et possibilité d'intervenir.
+Faire discuter ChatGPT, Claude et Grok dans une même conversation, avec la possibilité d'observer les échanges et d'intervenir.
 
-## Lancer le prototype
+## Méthode recommandée : extension sans clé API
 
-Ouvrir `index.html` dans un navigateur moderne, ou activer GitHub Pages dans **Settings → Pages** et sélectionner la branche principale à la racine.
+Le dépôt contient une extension Chrome / Edge qui utilise les sessions web existantes (tu te connectes directement sur les sites officiels avec tes comptes habituels). Elle n'exige aucune clé API.
 
-## Configuration
+### Installation
 
-Dans l'interface, renseigner une clé API pour chaque fournisseur utilisé et le nom du modèle disponible sur ce compte. Les clés sont gardées uniquement dans la mémoire de la page : elles ne sont ni écrites dans le dépôt ni sauvegardées dans le navigateur.
+1. Sur GitHub, clique sur Code puis Download ZIP et décompresse l'archive.
+2. Ouvre Chrome ou Edge et va sur chrome://extensions.
+3. Active Mode développeur.
+4. Clique sur Charger l'extension non empaquetée.
+5. Sélectionne le dossier extension de l'archive décompressée.
+6. Clique sur l'icône Le Salon des IA pour ouvrir le panneau latéral.
+7. Clique sur Ouvrir les 3 sites, connecte-toi à ChatGPT, Claude et Grok, puis reviens au panneau pour lancer un débat.
 
-- OpenAI : https://platform.openai.com/api-keys
-- Anthropic : https://console.anthropic.com/settings/keys
-- xAI : https://console.x.ai/
+Guide détaillé : https://github.com/chadow41-collab/faire-discuter-des-ia/tree/main/extension
 
-Les abonnements ChatGPT, Claude et Grok ne fournissent pas automatiquement des crédits API. Les appels API peuvent être facturés séparément.
+## Version web API (alternative)
 
-## Sécurité et limites
+Le fichier index.html est une version web autonome qui appelle directement les API officielles. Elle nécessite des clés développeur OpenAI, Anthropic et xAI, facturées séparément des abonnements aux interfaces web. Ce n'est pas nécessaire pour utiliser l'extension.
 
-- Il s'agit d'un prototype **côté navigateur** : les clés sont utilisées depuis le navigateur et ne doivent être saisies que sur un appareil de confiance.
-- L'accès direct au navigateur est explicitement demandé à l'API Anthropic via son en-tête dédié. Si un fournisseur bloque les requêtes cross-origin ou modifie ses règles, il faudra ajouter un serveur backend.
-- Pour une application publique multi-utilisateur, ne jamais exposer des clés API dans le navigateur : utiliser un backend sécurisé, stocker les secrets côté serveur et appliquer authentification, quotas et limites de dépenses.
-- GitHub héberge le code et peut publier les fichiers statiques avec GitHub Pages, mais GitHub seul ne fournit pas un serveur API temps réel permanent.
+## Limites
 
-## Fonctionnement
-
-Les assistants répondent à tour de rôle. Chaque réponse est transmise comme contexte aux assistants suivants. Le bouton d'arrêt interrompt le débat entre deux appels. Les conversations peuvent être exportées en fichier texte.
+L'extension automatise les interfaces web officielles. Les fournisseurs peuvent changer leurs pages, ce qui peut nécessiter une mise à jour des sélecteurs. Les limites d'utilisation, contrôles et conditions de chaque service continuent de s'appliquer. Pour le moment, l'extension cible Chrome, Edge et les navigateurs Chromium compatibles avec l'API Side Panel.
