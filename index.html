@@ -48,8 +48,9 @@ async function ask(agent, transcript, topic){const a=agents[agent],key=$(a.key).
  const context=transcript.map(m=>({role:m.who==='Toi'?'user':(m.who===a.name?'assistant':'user'),content:'['+m.who+'] '+m.text}));
  const instruction='Tu participes à une discussion entre trois assistants IA. Sujet initial : '+topic+'. Réponds en français, directement aux arguments précédents. Sois constructif, nuance ou contredis si nécessaire. Ne prétends pas être un autre assistant. Réponse claire et concise.';
  if(agent==='claude'){
-  const msgs=context.filter(x=>x.role==='user'||x.role==='assistant').map(x=>({role:x.role,content:x.content}));
-  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:900,system:instruction,messages:msgs.length?msgs:[{role:'user',content:'Lance le débat sur : '+topic}]})});
+  const discussion=context.map(x=>x.content).join('\\n\\n');
+  const prompt=discussion ? 'Voici la discussion jusqu’ici :\\n\\n'+discussion+'\\n\\nÀ toi de répondre.' : 'Lance le débat sur : '+topic;
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:900,system:instruction,messages:[{role:'user',content:prompt}]})});
   const data=await r.json();if(!r.ok)throw new Error(data.error?.message||'Erreur Anthropic ('+r.status+')');return (data.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('\n');
  }
  const messages=[{role:'system',content:instruction},...context];if(!context.length)messages.push({role:'user',content:'Lance le débat sur : '+topic});
